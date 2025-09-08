@@ -47,6 +47,9 @@ class TestBurger:
         burger.set_buns(mock_bun)
         burger.add_ingredient(mock_ingredient)
         receipt = burger.get_receipt()
-        assert "brioche bun" in receipt
-        assert "barbecue sauce" in receipt
-        assert "Price" in receipt
+        expected_receipt = (
+            "(==== brioche bun ====)\n"
+            "= sauce barbecue sauce =\n"
+            "(==== brioche bun ====)\n\n"
+            f"Price: {(mock_bun.get_price() * 2) + mock_ingredient.get_price()}")
+        assert receipt == expected_receipt
